@@ -19,7 +19,6 @@
     --text:#e8f0e4;
     --muted:#9db397;
     --red:#ff6b6b;
-    --discord:#5865F2;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -71,8 +70,6 @@
   .btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(94,224,110,.5)}
   .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
   .btn-ghost:hover{border-color:var(--green);color:var(--green)}
-  .btn-discord{background:var(--discord);color:#fff;box-shadow:0 4px 18px rgba(88,101,242,.4)}
-  .btn-discord:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(88,101,242,.55)}
   .btn-sm{padding:9px 16px;font-size:.88rem}
   .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
   @media(max-width:900px){
@@ -261,47 +258,6 @@
   .member .role{color:var(--green);font-size:.85rem;font-weight:700;margin-bottom:10px}
   .member p{color:var(--muted);font-size:.88rem;line-height:1.55}
 
-  /* Account */
-  .account-wrap{max-width:520px;margin:0 auto}
-  .auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px;box-shadow:0 16px 44px rgba(0,0,0,.4)}
-  .auth-tabs{display:flex;gap:8px;margin-bottom:26px;background:var(--bg2);padding:6px;border-radius:12px}
-  .auth-tab{flex:1;padding:11px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-weight:800;cursor:pointer;font-size:.95rem;transition:all .2s;font-family:inherit}
-  .auth-tab.active{background:var(--green);color:#0b1a0d}
-  .field{margin-bottom:16px}
-  .field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.5px}
-  .field input,.field textarea{
-    width:100%;padding:13px 15px;border-radius:11px;border:1px solid var(--line);
-    background:var(--bg2);color:var(--text);font-size:.95rem;font-family:inherit;outline:none;
-    transition:border-color .2s;
-  }
-  .field input:focus,.field textarea:focus{border-color:var(--green)}
-  .field textarea{resize:vertical;min-height:80px}
-  .auth-msg{padding:12px 16px;border-radius:10px;font-size:.9rem;font-weight:600;margin-bottom:16px;display:none}
-  .auth-msg.error{display:block;background:rgba(255,107,107,.12);color:var(--red);border:1px solid rgba(255,107,107,.35)}
-  .auth-msg.success{display:block;background:rgba(94,224,110,.12);color:var(--green);border:1px solid rgba(94,224,110,.35)}
-  .auth-note{color:var(--muted);font-size:.8rem;text-align:center;margin-top:16px;line-height:1.5}
-  .profile-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
-  .profile-avatar{
-    width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;
-    font-size:2.2rem;background:linear-gradient(145deg,#2c4423,#182215);border:2px solid var(--line);flex-shrink:0;
-  }
-  .profile-head h3{font-size:1.3rem;margin-bottom:3px}
-  .profile-head .pmeta{color:var(--muted);font-size:.85rem}
-  .emoji-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .emoji-btn{
-    width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);
-    font-size:1.3rem;cursor:pointer;transition:all .15s;
-  }
-  .emoji-btn:hover{transform:scale(1.1)}
-  .emoji-btn.selected{border-color:var(--green);background:rgba(94,224,110,.15);box-shadow:0 0 0 2px rgba(94,224,110,.3)}
-  .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
-  .pstat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .pstat span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-  .pstat b{font-size:1rem;color:var(--green)}
-  .btn-row{display:flex;gap:10px;flex-wrap:wrap}
-  .btn-danger{background:rgba(255,107,107,.12);color:var(--red);border:1px solid rgba(255,107,107,.4)}
-  .btn-danger:hover{background:rgba(255,107,107,.22)}
-
   /* CTA */
   .cta{
     text-align:center;border-radius:24px;padding:64px 30px;
@@ -346,8 +302,6 @@
     <a href="#guncellemeler">Güncellemeler</a>
     <a href="#rehber">Rehber</a>
     <a href="#ekip">Ekip</a>
-    <a href="https://discord.gg/huzursmp" target="_blank" rel="noopener" class="btn btn-discord btn-sm">💬 Discord</a>
-    <a href="#hesap" class="btn btn-ghost btn-sm" id="navAccountBtn">👤 Hesap</a>
     <a href="#katil" class="btn btn-green btn-sm">⛏️ Hemen Oyna</a>
   </div>
 </nav>
@@ -368,7 +322,6 @@
 
     <div class="hero-btns">
       <a href="#katil" class="btn btn-green btn-lg">⛏️ Hemen Oyna</a>
-      <a href="https://discord.gg/huzursmp" target="_blank" rel="noopener" class="btn btn-discord btn-lg">💬 Discord'a Katıl</a>
     </div>
 
     <div class="ip-card">
@@ -570,100 +523,6 @@
   </div>
 </section>
 
-<!-- ACCOUNT -->
-<section id="hesap">
-  <div class="reveal" style="text-align:center">
-    <div class="sec-tag">Hesabım</div>
-    <h2 class="sec-title">HuzurSmp Hesabı</h2>
-    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Profilini oluştur, biyografini düzenle, toplulukta yerini al.</p>
-  </div>
-
-  <div class="account-wrap reveal">
-    <!-- Auth forms -->
-    <div class="auth-card" id="authCard">
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLogin">Giriş Yap</button>
-        <button class="auth-tab" id="tabRegister">Kayıt Ol</button>
-      </div>
-      <div class="auth-msg" id="authMsg"></div>
-
-      <!-- Login -->
-      <form id="loginForm">
-        <div class="field">
-          <label>Oyuncu Adı</label>
-          <input type="text" id="loginUser" placeholder="örn. Steve" autocomplete="username" required>
-        </div>
-        <div class="field">
-          <label>Şifre</label>
-          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required>
-        </div>
-        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center">Giriş Yap</button>
-      </form>
-
-      <!-- Register -->
-      <form id="registerForm" style="display:none">
-        <div class="field">
-          <label>Oyuncu Adı</label>
-          <input type="text" id="regUser" placeholder="örn. Steve" autocomplete="username" required>
-        </div>
-        <div class="field">
-          <label>E-posta</label>
-          <input type="email" id="regEmail" placeholder="ornek@mail.com" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label>Şifre</label>
-          <input type="password" id="regPass" placeholder="En az 4 karakter" autocomplete="new-password" required>
-        </div>
-        <div class="field">
-          <label>Şifre Tekrar</label>
-          <input type="password" id="regPass2" placeholder="Şifreyi tekrar gir" autocomplete="new-password" required>
-        </div>
-        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center">Kayıt Ol</button>
-      </form>
-
-      <p class="auth-note">Bu giriş yalnızca bu tarayıcıda site görünümü içindir; Minecraft hesabını doğrulamaz.</p>
-    </div>
-
-    <!-- Profile -->
-    <div class="auth-card" id="profileCard" style="display:none">
-      <div class="profile-head">
-        <div class="profile-avatar" id="profileAvatar">⚔️</div>
-        <div>
-          <h3 id="profileName">Oyuncu</h3>
-          <div class="pmeta" id="profileMeta">—</div>
-        </div>
-      </div>
-      <div class="profile-stats">
-        <div class="pstat"><span>Kayıt</span><b id="profileDate">—</b></div>
-        <div class="pstat"><span>Sunucu</span><b id="profileServer">Kontrol ediliyor...</b></div>
-      </div>
-      <div class="field">
-        <label>Avatar Seç</label>
-        <div class="emoji-row" id="emojiRow">
-          <button type="button" class="emoji-btn" data-emoji="⚔️">⚔️</button>
-          <button type="button" class="emoji-btn" data-emoji="🛡️">🛡️</button>
-          <button type="button" class="emoji-btn" data-emoji="🐺">🐺</button>
-          <button type="button" class="emoji-btn" data-emoji="🌿">🌿</button>
-          <button type="button" class="emoji-btn" data-emoji="⛏️">⛏️</button>
-          <button type="button" class="emoji-btn" data-emoji="💎">💎</button>
-          <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
-          <button type="button" class="emoji-btn" data-emoji="👑">👑</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Kısa Biyografi</label>
-        <textarea id="profileBio" maxlength="200" placeholder="Kendinden bahset..."></textarea>
-      </div>
-      <div class="auth-msg" id="profileMsg"></div>
-      <div class="btn-row">
-        <button class="btn btn-green" id="saveProfileBtn" style="flex:1;justify-content:center">💾 Profili Kaydet</button>
-        <button class="btn btn-danger" id="logoutBtn">Çıkış Yap</button>
-      </div>
-      <p class="auth-note">Bu giriş yalnızca bu tarayıcıda site görünümü içindir; Minecraft hesabını doğrulamaz.</p>
-    </div>
-  </div>
-</section>
-
 <!-- CTA -->
 <section id="katil" style="padding-top:20px">
   <div class="cta reveal">
@@ -671,7 +530,6 @@
     <p>IP'yi kopyala, oyuna gir, huzur dolu survival'a başla.</p>
     <div class="hero-btns">
       <button class="copy-btn btn-lg" onclick="copyIP(this)">📋 fried-latch.tun.ply.gg — Kopyala</button>
-      <a href="https://discord.gg/huzursmp" target="_blank" rel="noopener" class="btn btn-discord btn-lg">💬 Discord'a Katıl</a>
     </div>
   </div>
 </section>
@@ -687,7 +545,6 @@
 <script>
   const SERVER_IP = "fried-latch.tun.ply.gg";
   const API_URL = "https://api.mcsrvstat.us/3/" + SERVER_IP;
-  const DISCORD_URL = "https://discord.gg/huzursmp"; // <-- Discord davet linkini buraya yaz
 
   /* ============ CANLI SUNUCU DURUMU ============ */
   let serverOnline = false;
@@ -741,8 +598,6 @@
     const motd = data.motd && data.motd.clean ? data.motd.clean.join(" • ") : "";
     document.getElementById('motdLine').textContent = motd ? "“" + motd + "”" : "";
 
-    // Profile server status
-    document.getElementById('profileServer').textContent = serverOnline ? "● Açık (" + onlineCount + "/" + maxCount + ")" : "● Kapalı";
 
     // Player list
     renderPlayers(playerList, onlineCount, maxCount);
@@ -831,137 +686,6 @@
   }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  /* ============ HESAP SİSTEMİ (localStorage) ============ */
-  const LS_USERS = "huzur_users";
-  const LS_SESSION = "huzur_session";
-
-  function getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS)) || []; }catch(e){ return []; } }
-  function saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); }
-  function getSession(){ return localStorage.getItem(LS_SESSION); }
-  function setSession(name){ name ? localStorage.setItem(LS_SESSION, name) : localStorage.removeItem(LS_SESSION); }
-  function findUser(name){ return getUsers().find(u => u.username.toLowerCase() === name.toLowerCase()); }
-  function hashPass(p){ let h = 0; for(let i=0;i<p.length;i++){ h = (h<<5) - h + p.charCodeAt(i); h |= 0; } return "h" + h; }
-
-  function showAuthMsg(text, type){
-    const m = document.getElementById('authMsg');
-    m.textContent = text;
-    m.className = "auth-msg " + type;
-  }
-  function showProfileMsg(text, type){
-    const m = document.getElementById('profileMsg');
-    m.textContent = text;
-    m.className = "auth-msg " + type;
-    setTimeout(()=>{ m.className = "auth-msg"; }, 3000);
-  }
-
-  // Sekme geçişi
-  const tabLogin = document.getElementById('tabLogin');
-  const tabRegister = document.getElementById('tabRegister');
-  function switchTab(login){
-    tabLogin.classList.toggle('active', login);
-    tabRegister.classList.toggle('active', !login);
-    document.getElementById('loginForm').style.display = login ? '' : 'none';
-    document.getElementById('registerForm').style.display = login ? 'none' : '';
-    document.getElementById('authMsg').className = "auth-msg";
-  }
-  tabLogin.addEventListener('click', ()=>switchTab(true));
-  tabRegister.addEventListener('click', ()=>switchTab(false));
-
-  // Kayıt ol
-  document.getElementById('registerForm').addEventListener('submit', e=>{
-    e.preventDefault();
-    const username = document.getElementById('regUser').value.trim();
-    const email = document.getElementById('regEmail').value.trim();
-    const pass = document.getElementById('regPass').value;
-    const pass2 = document.getElementById('regPass2').value;
-
-    if(username.length < 3) return showAuthMsg("Oyuncu adı en az 3 karakter olmalı.", "error");
-    if(!/^[a-zA-Z0-9_]{3,16}$/.test(username)) return showAuthMsg("Oyuncu adı 3-16 karakter, harf/rakam/alt çizgi olmalı.", "error");
-    if(!/^\S+@\S+\.\S+$/.test(email)) return showAuthMsg("Geçerli bir e-posta gir.", "error");
-    if(pass.length < 4) return showAuthMsg("Şifre en az 4 karakter olmalı.", "error");
-    if(pass !== pass2) return showAuthMsg("Şifreler eşleşmiyor.", "error");
-    if(findUser(username)) return showAuthMsg("Bu oyuncu adı zaten alınmış.", "error");
-
-    const users = getUsers();
-    users.push({
-      username, email,
-      passHash: hashPass(pass),
-      avatar: "⚔️",
-      bio: "",
-      created: new Date().toISOString()
-    });
-    saveUsers(users);
-    setSession(username);
-    showAuthMsg("Kayıt başarılı! Hoş geldin, " + username + " 🎉", "success");
-    setTimeout(renderAccount, 800);
-  });
-
-  // Giriş yap
-  document.getElementById('loginForm').addEventListener('submit', e=>{
-    e.preventDefault();
-    const username = document.getElementById('loginUser').value.trim();
-    const pass = document.getElementById('loginPass').value;
-    const user = findUser(username);
-    if(!user) return showAuthMsg("Bu oyuncu adı kayıtlı değil.", "error");
-    if(user.passHash !== hashPass(pass)) return showAuthMsg("Şifre hatalı.", "error");
-    setSession(user.username);
-    showAuthMsg("Tekrar hoş geldin, " + user.username + "! 🎉", "success");
-    setTimeout(renderAccount, 800);
-  });
-
-  // Profil kaydet
-  let selectedEmoji = "⚔️";
-  document.querySelectorAll('.emoji-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      selectedEmoji = btn.dataset.emoji;
-      document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.toggle('selected', b === btn));
-      document.getElementById('profileAvatar').textContent = selectedEmoji;
-    });
-  });
-
-  document.getElementById('saveProfileBtn').addEventListener('click', ()=>{
-    const session = getSession();
-    if(!session) return;
-    const users = getUsers();
-    const u = users.find(x => x.username === session);
-    if(!u) return;
-    u.avatar = selectedEmoji;
-    u.bio = document.getElementById('profileBio').value.trim();
-    saveUsers(users);
-    showProfileMsg("✅ Profil kaydedildi!", "success");
-  });
-
-  // Çıkış
-  document.getElementById('logoutBtn').addEventListener('click', ()=>{
-    setSession(null);
-    renderAccount();
-  });
-
-  // Hesap görünümünü güncelle
-  function renderAccount(){
-    const session = getSession();
-    const user = session ? findUser(session) : null;
-    const navBtn = document.getElementById('navAccountBtn');
-
-    if(user){
-      document.getElementById('authCard').style.display = 'none';
-      document.getElementById('profileCard').style.display = '';
-      document.getElementById('profileName').textContent = user.username;
-      document.getElementById('profileAvatar').textContent = user.avatar || "⚔️";
-      document.getElementById('profileMeta').textContent = user.email || "";
-      document.getElementById('profileBio').value = user.bio || "";
-      selectedEmoji = user.avatar || "⚔️";
-      document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.toggle('selected', b.dataset.emoji === selectedEmoji));
-      const d = new Date(user.created);
-      document.getElementById('profileDate').textContent = d.toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'});
-      navBtn.textContent = user.avatar + " " + user.username;
-    }else{
-      document.getElementById('authCard').style.display = '';
-      document.getElementById('profileCard').style.display = 'none';
-      navBtn.textContent = "👤 Hesap";
-    }
-  }
-  renderAccount();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
