@@ -1,400 +1,968 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="HuzurSmp - sakin, adil ve sorunsuz Minecraft survival sunucusu.">
-    <meta name="theme-color" content="#81c784">
-    <script>
-        (function () {
-            try {
-                if (localStorage.getItem('huzursmp_theme') === 'dark') {
-                    document.documentElement.classList.add('theme-dark');
-                    var meta = document.querySelector('meta[name="theme-color"]');
-                    if (meta) meta.setAttribute('content', '#0d1510');
-                }
-            } catch (error) {}
-        })();
-    </script>
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>HuzurSmp | Minecraft Survival</title>
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HuzurSmp | Minecraft Survival</title>
+<style>
+  :root{
+    --bg:#0b0f0a;
+    --bg2:#10160e;
+    --card:#141c12;
+    --card2:#182215;
+    --line:#24331d;
+    --green:#5ee06e;
+    --green2:#3fbf55;
+    --grass:#7ec850;
+    --dirt:#8a5a33;
+    --gold:#ffd75e;
+    --text:#e8f0e4;
+    --muted:#9db397;
+    --red:#ff6b6b;
+    --discord:#5865F2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--green);color:#0b0f0a}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:#2c4423;border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--green2)}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 5vw;
+    background:rgba(11,15,10,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+  .logo-cube{
+    width:38px;height:38px;border-radius:8px;position:relative;flex-shrink:0;
+    background:linear-gradient(180deg,var(--grass) 0 38%,var(--dirt) 38% 100%);
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 4px 14px rgba(94,224,110,.25);
+  }
+  .logo-cube::after{
+    content:"";position:absolute;inset:0;border-radius:8px;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 6px,rgba(0,0,0,.12) 6px 7px),
+      repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.12) 6px 7px);
+  }
+  .logo span{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+  .logo span em{font-style:normal;color:var(--green)}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;transition:color .2s}
+  .nav-links a:hover{color:var(--green)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;border-radius:10px;border:none;cursor:pointer;
+    font-weight:700;font-size:.95rem;text-decoration:none;
+    transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .btn-green{background:linear-gradient(180deg,var(--green),var(--green2));color:#0b1a0d;box-shadow:0 4px 18px rgba(94,224,110,.35)}
+  .btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(94,224,110,.5)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .btn-discord{background:var(--discord);color:#fff;box-shadow:0 4px 18px rgba(88,101,242,.4)}
+  .btn-discord:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(88,101,242,.55)}
+  .btn-sm{padding:9px 16px;font-size:.88rem}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
+  @media(max-width:900px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg2);padding:20px;border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .burger{display:block}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:120px 5vw 60px;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%,rgba(94,224,110,.18),transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%,rgba(138,90,51,.15),transparent 60%),
+      linear-gradient(180deg,#0d140b 0%,var(--bg) 100%);
+  }
+  .grid-floor{
+    position:absolute;left:50%;bottom:-40px;transform:translateX(-50%) perspective(600px) rotateX(62deg);
+    width:220%;height:420px;z-index:0;opacity:.35;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 39px,rgba(94,224,110,.25) 39px 40px),
+      repeating-linear-gradient(90deg,transparent 0 39px,rgba(94,224,110,.25) 39px 40px);
+    mask-image:linear-gradient(180deg,transparent,black 30%,black 70%,transparent);
+    -webkit-mask-image:linear-gradient(180deg,transparent,black 30%,black 70%,transparent);
+  }
+  .float-block{
+    position:absolute;z-index:1;border-radius:6px;opacity:.5;
+    animation:floaty 7s ease-in-out infinite;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.2);
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+  .hero-content{position:relative;z-index:2;max-width:860px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 16px;border-radius:999px;font-size:.85rem;font-weight:700;
+    background:rgba(94,224,110,.1);border:1px solid rgba(94,224,110,.35);color:var(--green);
+    margin-bottom:22px;
+  }
+  .badge.offline{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.35);color:var(--red)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite;flex-shrink:0}
+  .dot.red{background:var(--red)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,224,110,.6)}70%{box-shadow:0 0 0 9px rgba(94,224,110,0)}100%{box-shadow:0 0 0 0 rgba(94,224,110,0)}}
+  h1{
+    font-size:clamp(2.6rem,7vw,4.6rem);font-weight:900;line-height:1.08;letter-spacing:-1px;
+    margin-bottom:20px;
+  }
+  h1 .grad{
+    background:linear-gradient(90deg,var(--green),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 auto 34px;line-height:1.65}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+  .btn-lg{padding:15px 32px;font-size:1.05rem;border-radius:12px}
+
+  .ip-card{
+    display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 22px;box-shadow:0 12px 40px rgba(0,0,0,.45);
+  }
+  .ip-label{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:700}
+  .ip-value{font-family:'Courier New',monospace;font-size:1.15rem;font-weight:700;color:var(--gold)}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--green);color:#0b1a0d;border:none;border-radius:9px;
+    padding:10px 18px;font-weight:800;cursor:pointer;font-size:.9rem;
+    transition:transform .15s,background .2s;
+  }
+  .copy-btn:hover{transform:scale(1.05)}
+  .copy-btn.copied{background:var(--gold)}
+  .status-row{display:flex;gap:22px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .status-item{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem;font-weight:600}
+  .status-item b{color:var(--text)}
+  .motd-line{margin-top:16px;color:var(--muted);font-size:.9rem;font-style:italic}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.8rem;letter-spacing:2px;animation:bob 2s infinite;z-index:2}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:100px 5vw;max-width:1200px;margin:0 auto;position:relative}
+  .sec-tag{color:var(--green);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
+  .sec-title{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+  .sec-sub{color:var(--muted);max-width:600px;line-height:1.65;margin-bottom:48px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* Features */
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .feat{
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:18px;padding:30px 26px;
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+  }
+  .feat:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 16px 36px rgba(0,0,0,.4)}
+  .feat-icon{
+    width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;margin-bottom:18px;
+    background:rgba(94,224,110,.12);border:1px solid rgba(94,224,110,.3);
+  }
+  .feat h3{font-size:1.15rem;margin-bottom:10px}
+  .feat p{color:var(--muted);font-size:.93rem;line-height:1.6}
+
+  /* Players */
+  .players-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .player-card{
+    display:flex;align-items:center;gap:14px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    transition:transform .2s,border-color .2s;
+  }
+  .player-card:hover{transform:translateY(-3px);border-color:var(--green)}
+  .player-card img{width:48px;height:48px;border-radius:10px;image-rendering:pixelated;background:#2c4423}
+  .player-card .pname{font-weight:800;font-size:1rem}
+  .player-card .pstatus{color:var(--green);font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:6px}
+  .empty-players{
+    text-align:center;color:var(--muted);padding:44px 20px;border:1px dashed var(--line);border-radius:16px;
+    grid-column:1/-1;
+  }
+  .live-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(94,224,110,.1);border:1px solid rgba(94,224,110,.3);color:var(--green);padding:5px 13px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:20px}
+
+  /* Updates */
+  .updates-wrap{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:start}
+  @media(max-width:900px){.updates-wrap{grid-template-columns:1fr}}
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--green),transparent)}
+  .tl-item{position:relative;padding:0 0 34px 14px}
+  .tl-item::before{
+    content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--green);
+  }
+  .tl-date{color:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:1px;margin-bottom:6px}
+  .tl-item h3{font-size:1.15rem;margin-bottom:6px}
+  .tl-item p{color:var(--muted);font-size:.93rem;line-height:1.6}
+  .tl-item code{background:rgba(255,215,94,.12);color:var(--gold);padding:1px 7px;border-radius:5px;font-size:.88em}
+  .side-card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;
+    position:sticky;top:100px;
+  }
+  .side-card h3{margin-bottom:14px;font-size:1.05rem}
+  .side-card .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .side-card .row:last-child{border:none}
+  .side-card .row span{color:var(--muted)}
+  .side-card .row b{color:var(--green);text-align:right}
+  .version-chip{display:inline-block;background:rgba(255,215,94,.12);color:var(--gold);border:1px solid rgba(255,215,94,.35);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:800;margin-bottom:14px}
+
+  /* Guides / FAQ */
+  .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:44px}
+  .guide{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .guide h3{font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .guide ol{list-style:none;counter-reset:step}
+  .guide li{counter-increment:step;color:var(--muted);font-size:.9rem;line-height:1.55;padding:7px 0 7px 38px;position:relative}
+  .guide li::before{
+    content:counter(step);position:absolute;left:0;top:6px;
+    width:24px;height:24px;border-radius:7px;background:rgba(94,224,110,.15);color:var(--green);
+    font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;
+  }
+  .guide code{background:rgba(255,215,94,.12);color:var(--gold);padding:1px 6px;border-radius:5px;font-size:.88em}
+  .faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card);overflow:hidden}
+  .faq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;
+    background:none;border:none;color:var(--text);font-size:1rem;font-weight:700;
+    padding:20px 22px;cursor:pointer;text-align:left;font-family:inherit;
+  }
+  .faq-q .chev{color:var(--green);font-size:1.2rem;transition:transform .3s;flex-shrink:0}
+  .faq-item.open .chev{transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 22px 20px;color:var(--muted);line-height:1.65;font-size:.95rem}
+  .faq-a code{background:rgba(255,215,94,.12);color:var(--gold);padding:2px 8px;border-radius:6px;font-size:.9em}
+
+  /* Team */
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .member{
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:18px;padding:30px 24px;text-align:center;
+    transition:transform .25s,border-color .25s;
+  }
+  .member:hover{transform:translateY(-6px);border-color:var(--green)}
+  .avatar{
+    width:78px;height:78px;border-radius:20px;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;font-size:2rem;
+    background:linear-gradient(145deg,#2c4423,#182215);border:2px solid var(--line);
+  }
+  .member h3{font-size:1.1rem;margin-bottom:4px}
+  .member .role{color:var(--green);font-size:.85rem;font-weight:700;margin-bottom:10px}
+  .member p{color:var(--muted);font-size:.88rem;line-height:1.55}
+
+  /* Account */
+  .account-wrap{max-width:520px;margin:0 auto}
+  .auth-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px;box-shadow:0 16px 44px rgba(0,0,0,.4)}
+  .auth-tabs{display:flex;gap:8px;margin-bottom:26px;background:var(--bg2);padding:6px;border-radius:12px}
+  .auth-tab{flex:1;padding:11px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-weight:800;cursor:pointer;font-size:.95rem;transition:all .2s;font-family:inherit}
+  .auth-tab.active{background:var(--green);color:#0b1a0d}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.5px}
+  .field input,.field textarea{
+    width:100%;padding:13px 15px;border-radius:11px;border:1px solid var(--line);
+    background:var(--bg2);color:var(--text);font-size:.95rem;font-family:inherit;outline:none;
+    transition:border-color .2s;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--green)}
+  .field textarea{resize:vertical;min-height:80px}
+  .auth-msg{padding:12px 16px;border-radius:10px;font-size:.9rem;font-weight:600;margin-bottom:16px;display:none}
+  .auth-msg.error{display:block;background:rgba(255,107,107,.12);color:var(--red);border:1px solid rgba(255,107,107,.35)}
+  .auth-msg.success{display:block;background:rgba(94,224,110,.12);color:var(--green);border:1px solid rgba(94,224,110,.35)}
+  .auth-note{color:var(--muted);font-size:.8rem;text-align:center;margin-top:16px;line-height:1.5}
+  .profile-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+  .profile-avatar{
+    width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+    font-size:2.2rem;background:linear-gradient(145deg,#2c4423,#182215);border:2px solid var(--line);flex-shrink:0;
+  }
+  .profile-head h3{font-size:1.3rem;margin-bottom:3px}
+  .profile-head .pmeta{color:var(--muted);font-size:.85rem}
+  .emoji-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .emoji-btn{
+    width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);
+    font-size:1.3rem;cursor:pointer;transition:all .15s;
+  }
+  .emoji-btn:hover{transform:scale(1.1)}
+  .emoji-btn.selected{border-color:var(--green);background:rgba(94,224,110,.15);box-shadow:0 0 0 2px rgba(94,224,110,.3)}
+  .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  .pstat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .pstat span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+  .pstat b{font-size:1rem;color:var(--green)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-danger{background:rgba(255,107,107,.12);color:var(--red);border:1px solid rgba(255,107,107,.4)}
+  .btn-danger:hover{background:rgba(255,107,107,.22)}
+
+  /* CTA */
+  .cta{
+    text-align:center;border-radius:24px;padding:64px 30px;
+    background:linear-gradient(160deg,#1a2b14,#10160e);
+    border:1px solid var(--line);position:relative;overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 60% 80% at 50% 120%,rgba(94,224,110,.22),transparent 70%);
+  }
+  .cta h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;margin-bottom:14px;position:relative}
+  .cta p{color:var(--muted);margin-bottom:30px;position:relative}
+  .cta .hero-btns{position:relative;margin-bottom:0}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:44px 5vw;text-align:center;color:var(--muted);font-size:.9rem}
+  footer .logo{justify-content:center;margin-bottom:14px}
+  footer a{color:var(--green);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  /* Toast */
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);
+    background:var(--green);color:#0b1a0d;font-weight:800;padding:13px 26px;border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s ease;z-index:200;opacity:0;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+</style>
 </head>
 <body>
-    <div class="music-player" aria-label="Site müziği">
-        <div class="music-title"><i class="fa-solid fa-music"></i> ʜᴜᴢᴜʀꜱᴍᴘ Müzik</div>
-        <audio id="bgMusic" loop preload="none">
-            <source src="assets/huzursmp-theme.mp3" type="audio/mpeg">
-        </audio>
-        <button id="musicToggle" class="music-btn" type="button" onclick="toggleMusic()">
-            <i class="fa-solid fa-play"></i> Başlat
-        </button>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#top">
+    <div class="logo-cube"></div>
+    <span>Huzur<em>Smp</em></span>
+  </a>
+  <button class="burger" id="burger" aria-label="Menü">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#oyuncular">Oyuncular</a>
+    <a href="#guncellemeler">Güncellemeler</a>
+    <a href="#rehber">Rehber</a>
+    <a href="#ekip">Ekip</a>
+    <a href="https://discord.gg/huzursmp" target="_blank" rel="noopener" class="btn btn-discord btn-sm">💬 Discord</a>
+    <a href="#hesap" class="btn btn-ghost btn-sm" id="navAccountBtn">👤 Hesap</a>
+    <a href="#katil" class="btn btn-green btn-sm">⛏️ Hemen Oyna</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="grid-floor"></div>
+  <div class="float-block" style="width:44px;height:44px;left:8%;top:22%;background:linear-gradient(180deg,var(--grass) 40%,var(--dirt) 40%)"></div>
+  <div class="float-block" style="width:30px;height:30px;right:10%;top:30%;background:linear-gradient(180deg,var(--grass) 40%,var(--dirt) 40%);animation-delay:1.2s"></div>
+  <div class="float-block" style="width:24px;height:24px;left:16%;bottom:24%;background:#3fbf55;animation-delay:2s"></div>
+  <div class="float-block" style="width:36px;height:36px;right:16%;bottom:30%;background:#ffd75e;animation-delay:.6s"></div>
+
+  <div class="hero-content">
+    <div class="badge" id="statusBadge"><span class="dot" id="statusDot"></span> <span id="statusText">Sunucu kontrol ediliyor...</span></div>
+    <h1>HuzurSmp'ye<br><span class="grad">hoş geldin.</span></h1>
+    <p>Sakin, adil ve sorunsuz bir Minecraft deneyimi. Rütbeler emekle kazanılır, oyun her zaman oyuncu içindir. Survival • 1.21+</p>
+
+    <div class="hero-btns">
+      <a href="#katil" class="btn btn-green btn-lg">⛏️ Hemen Oyna</a>
+      <a href="https://discord.gg/huzursmp" target="_blank" rel="noopener" class="btn btn-discord btn-lg">💬 Discord'a Katıl</a>
     </div>
 
-    <nav class="navbar">
-        <div class="logo-container">
-            <a href="#" onclick="showSection('anasayfa'); return false;" aria-label="HuzurSmp ana sayfa">
-                <img src="logo.svg" alt="HuzurSmp logo" class="main-logo">
-                <span class="logo-text">Huzur<span>Smp</span></span>
-            </a>
-        </div>
-
-        <button class="menu-toggle" id="mobile-menu" type="button" onclick="toggleMenu()" aria-label="Menüyü aç/kapat" aria-expanded="false">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </button>
-
-        <ul class="nav-links" id="nav-list">
-            <li><a href="#anasayfa" onclick="showSection('anasayfa'); return false;">Anasayfa</a></li>
-            <li><a href="#guncellemeler" onclick="showSection('guncellemeler'); return false;">Güncellemeler</a></li>
-            <li><a href="#destek" onclick="showSection('destek'); return false;">Destek</a></li>
-            <li><a href="#hakkimizda" onclick="showSection('hakkimizda'); return false;">Hakkımızda</a></li>
-            <li><button class="nav-theme" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Karanlık moda geç" title="Karanlık moda geç"><i class="fa-solid fa-moon" aria-hidden="true"></i> <span class="theme-label">Karanlık</span></button></li>
-            <li><a href="#" class="nav-login" id="authNavButton" onclick="openAuth('login'); return false;"><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap</a></li>
-            <li><a href="#anasayfa" class="nav-cta" onclick="copyServerIp(); return false;"><i class="fa-solid fa-copy"></i> IP'yi Kopyala</a></li>
-        </ul>
-    </nav>
-
-    <main id="content-area">
-        <section id="anasayfa" class="content-section active">
-            <div class="hero-section">
-                <div class="hero-badge"><i class="fa-solid fa-leaf"></i> Survival • 1.21+</div>
-                <h1>HuzurSmp'ye hoş geldin.</h1>
-                <p>Sakin, adil ve sorunsuz bir Minecraft deneyimi. Rütbeler emekle kazanılır, oyun her zaman oyuncu içindir.</p>
-                <div class="hero-actions">
-                    <button class="btn btn-primary" type="button" onclick="copyServerIp()">
-                        <i class="fa-solid fa-play"></i> Hemen Oyna
-                    </button>
-                    <button class="btn btn-ghost" type="button" onclick="showSection('guncellemeler'); return false;">
-                        <i class="fa-solid fa-newspaper"></i> Güncellemeler
-                    </button>
-                </div>
-            </div>
-
-            <div class="server-status-bar" id="statusBar" data-state="checking" title="Sunucu durumu kontrol ediliyor...">
-                <span class="status-dot checking" id="statusDot" aria-hidden="true"></span>
-                <span class="status-label">Sunucu:</span>
-                <strong class="status-value checking" id="statusLabel">Kontrol ediliyor...</strong>
-                <span class="status-divider"></span>
-                <span class="player-count" id="playerCount">Oyuncu: --</span>
-                <span class="status-divider"></span>
-                <code class="server-ip" id="serverIpMain" title="Kopyalamak için tıkla">fried-latch.tun.ply.gg</code>
-                <button class="copy-btn" type="button" onclick="copyServerIp()" aria-label="Sunucu IP'sini kopyala">
-                    <i class="fa-regular fa-copy"></i>
-                </button>
-            </div>
-
-            <div class="features-grid">
-                <article class="feature-card">
-                    <div class="feature-icon green"><i class="fa-solid fa-shield-halved"></i></div>
-                    <h3>Güvenli Bağlantı</h3>
-                    <p>Gerçek sunucu adresi gizli. Trafik playit edge üzerinden yönlendiriliyor.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-icon blue"><i class="fa-solid fa-robot"></i></div>
-                    <h3>Bot Koruması</h3>
-                    <p>Owner kontrolünde, gerektiğinde sıkı moda geçebilen canlı filtre.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-icon purple"><i class="fa-solid fa-scale-balanced"></i></div>
-                    <h3>Adil Rütbeler</h3>
-                    <p>LuckPerms hiyerarşisiyle net yetkiler, owner akışı UUID bazlı ve otomatik.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-icon orange"><i class="fa-solid fa-broom"></i></div>
-                    <h3>Temiz Dünyalar</h3>
-                    <p>ClearLag overworld, nether, end ve lobi dünyalarının tamamında çalışır.</p>
-                </article>
-            </div>
-        </section>
-
-        <section id="guncellemeler" class="content-section">
-            <div class="section-heading">
-                <span class="section-kicker">Günlük hayat</span>
-                <h1>Sunucu Güncellemeleri</h1>
-                <p>Yeni dünyalar, ayarlar ve küçük iyileştirmeler burada.</p>
-            </div>
-            <div class="blog-container">
-                <article class="blog-post">
-                    <div class="blog-image blog-green"><i class="fa-solid fa-shield-halved"></i></div>
-                    <div class="blog-content">
-                        <h3>Bot koruması aktif</h3>
-                        <p>Owner yetkisindeki <code>/koruma</code> komutuyla durum, mod ve güven listesi yönetilebiliyor.</p>
-                        <span class="blog-date">25 Kasım 2026</span>
-                    </div>
-                </article>
-                <article class="blog-post">
-                    <div class="blog-image blog-blue"><i class="fa-solid fa-broom"></i></div>
-                    <div class="blog-content">
-                        <h3>ClearLag tüm dünyalarda</h3>
-                        <p>Nether ve end de artık otomatik temizlik kapsamında. Lobi dünyaları da dahil.</p>
-                        <span class="blog-date">25 Kasım 2026</span>
-                    </div>
-                </article>
-                <article class="blog-post">
-                    <div class="blog-image blog-purple"><i class="fa-solid fa-crown"></i></div>
-                    <div class="blog-content">
-                        <h3>Owner akışı otomatikleşti</h3>
-                        <p>Owner alan oyuncu otomatik OP oluyor; alınınca deop, survival ve eski grubuna dönüş yapılıyor.</p>
-                        <span class="blog-date">24 Kasım 2026</span>
-                    </div>
-                </article>
-                <article class="blog-post">
-                    <div class="blog-image blog-orange"><i class="fa-solid fa-globe"></i></div>
-                    <div class="blog-content">
-                        <h3>Yeni dünya: Smpim</h3>
-                        <p>Overworld, nether ve end yeniden kuruldu. Spawn, lobi ve güvenli End köşesi hazır.</p>
-                        <span class="blog-date">22 Kasım 2026</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="destek" class="content-section">
-            <div class="section-heading">
-                <span class="section-kicker">Yardım</span>
-                <h1>Destek & Rehberler</h1>
-                <p>Sorun mu var? Önce rehberlere ve SSS'ye bak, olmadı oyun içinden yetkiliye yaz.</p>
-            </div>
-
-            <div class="staff-status" id="staffStatus" title="Aktif yönetim sunucu listesinden kontrol edilir." hidden>
-                <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-                <span id="staffStatusText"></span>
-                <button class="staff-refresh" type="button" title="Aktif yönetimi yenile" aria-label="Aktif yönetimi yenile" onclick="updateServerStatus(true); return false;">
-                    <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <div class="support-grid">
-                <div class="support-card">
-                    <div class="feature-icon green"><i class="fa-solid fa-headset"></i></div>
-                    <h3>Oyun İçi Destek</h3>
-                    <p>Şimdilik sorularını oyun içinden yetkiliye iletebilirsin.</p>
-                    <button class="btn btn-primary btn-small" type="button" onclick="showSection('guncellemeler'); return false;">
-                        <i class="fa-solid fa-newspaper"></i> Güncellemeleri gör
-                    </button>
-                </div>
-                <div class="support-card">
-                    <div class="feature-icon blue"><i class="fa-solid fa-circle-question"></i></div>
-                    <h3>Sık Sorulanlar</h3>
-                    <p>Sunucu IP'si, giriş sorunları ve rütbe konuları için aşağıdaki sorulara göz at.</p>
-                </div>
-            </div>
-
-            <div class="guides-block">
-                <h2 class="subheading"><i class="fa-solid fa-book-open"></i> Hızlı Rehberler</h2>
-                <div class="guide-grid">
-                    <article class="guide-card">
-                        <div class="guide-icon green"><i class="fa-solid fa-door-open"></i></div>
-                        <h3>Sunucuya Nasıl Girilir?</h3>
-                        <ol>
-                            <li>Aşağıdaki IP'yi kopyala.</li>
-                            <li>Minecraft → Multiplayer → Add Server.</li>
-                            <li>Adresi yapıştır, sunucuya katıl.</li>
-                        </ol>
-                        <button class="btn btn-primary btn-small" type="button" onclick="copyServerIp()">
-                            <i class="fa-regular fa-copy"></i> IP'yi kopyala
-                        </button>
-                    </article>
-
-                    <article class="guide-card">
-                        <div class="guide-icon blue"><i class="fa-solid fa-medal"></i></div>
-                        <h3>Rütbe Sistemi</h3>
-                        <ol>
-                            <li>Rütbeler LuckPerms ile yönetilir.</li>
-                            <li>Owner ataması oyuncu UUID'sine bağlıdır.</li>
-                            <li>Owner alınınca OP gelir, alınınca geri alınır.</li>
-                        </ol>
-                    </article>
-
-                    <article class="guide-card">
-                        <div class="guide-icon purple"><i class="fa-solid fa-gavel"></i></div>
-                        <h3>Ban ve Affetme</h3>
-                        <ol>
-                            <li>Ciddi ihlallerde IP + UUID ban uygulanır.</li>
-                            <li>Oyun içi yetkili kararıyla affedilir.</li>
-                            <li>Yetkili <code>/affetim</code> komutunu kullanır.</li>
-                        </ol>
-                    </article>
-
-                    <article class="guide-card">
-                        <div class="guide-icon orange"><i class="fa-solid fa-robot"></i></div>
-                        <h3>Bot Koruması</h3>
-                        <ol>
-                            <li>Filtre açık ve normal modda çalışır.</li>
-                            <li><code>/koruma</code> sadece owner'a açıktır.</li>
-                            <li>Gerekiyorsa owner <code>/koruma siki</code> yapar.</li>
-                        </ol>
-                    </article>
-                </div>
-            </div>
-
-            <div class="faq-list">
-                <details class="faq-item" open>
-                    <summary>Sunucu IP'si nedir?<i class="fa-solid fa-chevron-down"></i></summary>
-                    <p><code>fried-latch.tun.ply.gg</code> adresini Minecraft'ın Multiplayer sekmesine ekle. Port varsayılan olarak 25565.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Giriş yapamıyorum, ne kontrol etmeliyim?<i class="fa-solid fa-chevron-down"></i></summary>
-                    <p>Önce adresi birebir kopyaladığından emin ol. Sunucu playit tüneli üzerinde yayında; bağlantı kurulmuyorsa biraz bekleyip tekrar dene.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Rütbeler nasıl çalışır?<i class="fa-solid fa-chevron-down"></i></summary>
-                    <p>Rütbeler LuckPerms üzerinden yönetilir. Owner ataması oyuncu UUID'sine bağlıdır; kişiye özel bir istisna yoktur.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Ban affı için kime yazmalıyım?<i class="fa-solid fa-chevron-down"></i></summary>
-                    <p>Şimdilik oyun içinden yetkiliye ulaş.</p>
-                </details>
-            </div>
-        </section>
-
-        <section id="hakkimizda" class="content-section">
-            <div class="section-heading">
-                <span class="section-kicker">Biz</span>
-                <h1>HuzurSmp Hakkında</h1>
-                <p>Sade bir fikir: kimseyi sıkmayan, adil ve uzun soluklu bir survival sunucusu.</p>
-            </div>
-
-            <div class="about-card">
-                <p>HuzurSmp; DonutSMP altyapısı üzerinde kurulmuş, Türkçe konuşan oyuncular için hazırlanmış bir survival dünyası. Rütbeler, ekonomi, spawn, lobi ve güvenlik sistemleri topluluğun rahat oynayabilmesi için düzenli olarak iyileştiriliyor.</p>
-                <div class="about-points">
-                    <span><i class="fa-solid fa-check"></i> UUID bazlı owner sistemi</span>
-                    <span><i class="fa-solid fa-check"></i> Origin gizli, DDoS'a karşı dayanıklı</span>
-                    <span><i class="fa-solid fa-check"></i> Tüm dünyalarda otomatik temizlik</span>
-                    <span><i class="fa-solid fa-check"></i> Sade ve anlaşılır komutlar</span>
-                </div>
-            </div>
-
-            <div class="team-grid">
-                <div class="team-card">
-                    <div class="team-avatar"><i class="fa-solid fa-crown"></i></div>
-                    <h3>Jrpython</h3>
-                    <span class="team-role">SMP & Site Kurucusu</span>
-                </div>
-                <div class="team-card">
-                    <div class="team-avatar"><i class="fa-solid fa-shield-halved"></i></div>
-                    <h3>Yönetim</h3>
-                    <span class="team-role">Sunucu & Topluluk</span>
-                </div>
-                <div class="team-card">
-                    <div class="team-avatar"><i class="fa-solid fa-users"></i></div>
-                    <h3>Oyuncular</h3>
-                    <span class="team-role">Topluluğun kalbi</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-inner">
-            <div>
-                <strong>HuzurSmp</strong>
-                <p>Sakin oyun, adil dünya.</p>
-            </div>
-            <div>
-                <span>Sunucu adresi</span>
-                <code onclick="copyServerIp()">fried-latch.tun.ply.gg</code>
-            </div>
-            <div>
-                <span>&copy; <span id="year">2026</span> HuzurSmp</span>
-            </div>
-        </div>
-    </footer>
-
-    <div class="auth-overlay" id="authOverlay" hidden onclick="if (event.target === this) closeAuth()">
-        <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-            <button class="auth-close" type="button" onclick="closeAuth()" aria-label="Kapat">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <h2 id="authTitle"><i class="fa-solid fa-right-to-bracket"></i> HuzurSmp Hesabı</h2>
-
-            <div class="auth-tabs" id="authTabs">
-                <button type="button" class="active" id="authTabLogin" onclick="switchAuth('login')">Giriş Yap</button>
-                <button type="button" id="authTabRegister" onclick="switchAuth('register')">Kayıt Ol</button>
-            </div>
-
-            <form id="authLoginForm" class="auth-form" onsubmit="handleLogin(event)">
-                <label for="loginNick">Oyuncu adı</label>
-                <input id="loginNick" type="text" autocomplete="username" maxlength="16" placeholder="Örn. Jrpython" required>
-
-                <label for="loginPass">Şifre</label>
-                <input id="loginPass" type="password" autocomplete="current-password" maxlength="64" placeholder="Şifren" required>
-
-                <button class="btn btn-primary" type="submit">Giriş Yap</button>
-            </form>
-
-            <form id="authRegisterForm" class="auth-form" onsubmit="handleRegister(event)" hidden>
-                <label for="registerNick">Oyuncu adı</label>
-                <input id="registerNick" type="text" autocomplete="username" maxlength="16" placeholder="3-16 karakter" required>
-
-                <label for="registerEmail">E-posta</label>
-                <input id="registerEmail" type="email" autocomplete="email" maxlength="254" placeholder="Dogru adresi gir, kod oraya gidecek">
-
-                <label for="registerPass">Şifre</label>
-                <input id="registerPass" type="password" autocomplete="new-password" maxlength="64" placeholder="En az 4 karakter" required>
-
-                <label for="registerPass2">Şifre tekrar</label>
-                <input id="registerPass2" type="password" autocomplete="new-password" maxlength="64" placeholder="Şifreyi tekrar yaz" required>
-
-                <button class="btn btn-primary" type="submit">Kayıt Ol</button>
-            </form>
-
-            <form id="authCodeForm" class="auth-form" onsubmit="handleCodeSubmit(event)" hidden>
-                <p class="auth-code-info" id="authCodeInfo">Kod e-postana gönderildi.</p>
-
-                <label for="authCode">6 haneli kod</label>
-                <input id="authCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" required>
-
-                <button class="btn btn-primary" type="submit">Doğrula</button>
-                <button class="btn btn-ghost btn-small" type="button" onclick="switchAuth('login')">Geri dön</button>
-            </form>
-
-            <div id="authProfile" class="auth-profile" hidden>
-                <div class="profile-avatar" id="profileAvatar">⚔️</div>
-                <h3 id="profileName">-</h3>
-                <span class="profile-role" id="profileRole">Oyuncu</span>
-
-                <div class="profile-stats">
-                    <div>
-                        <span>Kayıt</span>
-                        <strong id="profileSince">-</strong>
-                    </div>
-                    <div>
-                        <span>Sunucu</span>
-                        <strong id="profileServerStatus">Kontrol ediliyor...</strong>
-                    </div>
-                </div>
-
-                <label for="profileBio">Kısa biyografi</label>
-                <textarea id="profileBio" maxlength="120" rows="3" placeholder="Kendini kısaca anlat..."></textarea>
-
-                <div class="avatar-picker" id="avatarPicker">
-                    <button type="button" data-avatar="⚔️" class="active" onclick="selectAvatar(this)">⚔️</button>
-                    <button type="button" data-avatar="🛡️" onclick="selectAvatar(this)">🛡️</button>
-                    <button type="button" data-avatar="🐺" onclick="selectAvatar(this)">🐺</button>
-                    <button type="button" data-avatar="🌿" onclick="selectAvatar(this)">🌿</button>
-                    <button type="button" data-avatar="⛏️" onclick="selectAvatar(this)">⛏️</button>
-                </div>
-
-                <button class="btn btn-primary" type="button" onclick="saveProfile()">
-                    <i class="fa-solid fa-floppy-disk"></i> Profili Kaydet
-                </button>
-                <button class="btn btn-ghost btn-small" type="button" onclick="logout()">
-                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
-                </button>
-            </div>
-
-            <p class="auth-note">Bu giriş yalnızca bu tarayıcıda site görünümü içindir; Minecraft hesabını doğrulamaz.</p>
-        </div>
+    <div class="ip-card">
+      <div>
+        <div class="ip-label">Sunucu Adresi</div>
+        <div class="ip-value" id="ipText">fried-latch.tun.ply.gg</div>
+      </div>
+      <button class="copy-btn" id="copyBtn">📋 IP'yi Kopyala</button>
     </div>
 
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="script.js?v=sadece-kurucu"></script>
+    <div class="status-row">
+      <div class="status-item"><span class="dot" id="statusDot2"></span> Durum: <b id="statusText2">Kontrol ediliyor...</b></div>
+      <div class="status-item">👥 Oyuncu: <b id="playerCount">—</b></div>
+      <div class="status-item">🌍 Sürüm: <b id="serverVersion">—</b></div>
+    </div>
+    <div class="motd-line" id="motdLine"></div>
+  </div>
+  <div class="scroll-hint">▼ KEŞFET</div>
+</header>
+
+<!-- FEATURES -->
+<section id="ozellikler">
+  <div class="reveal">
+    <div class="sec-tag">Neden HuzurSmp?</div>
+    <h2 class="sec-title">Sana göre tasarlandı</h2>
+    <p class="sec-sub">Güvenlik, adalet ve performans — sunucunun her köşesinde.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat reveal">
+      <div class="feat-icon">🔒</div>
+      <h3>Güvenli Bağlantı</h3>
+      <p>Gerçek sunucu adresi gizli. Trafik playit edge üzerinden yönlendiriliyor, bağlantın güvende.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon">🛡️</div>
+      <h3>Bot Koruması</h3>
+      <p>Owner kontrolünde, gerektiğinde sıkı moda geçebilen canlı filtre. Oyunu botlar değil, oyuncular oynar.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon">⚖️</div>
+      <h3>Adil Rütbeler</h3>
+      <p>LuckPerms hiyerarşisiyle net yetkiler, owner akışı UUID bazlı ve otomatik. Kişiye özel istisna yok.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon">🧹</div>
+      <h3>Temiz Dünyalar</h3>
+      <p>ClearLag overworld, nether, end ve lobi dünyalarının tamamında çalışır. Lag yok, huzur var.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYERS -->
+<section id="oyuncular">
+  <div class="reveal">
+    <div class="sec-tag">Canlı</div>
+    <h2 class="sec-title">Şu An Oyunda</h2>
+    <p class="sec-sub">Sunucuda kimler var, canlı gör. Liste her 60 saniyede bir güncellenir.</p>
+    <div class="live-chip"><span class="dot"></span> <span id="liveChipText">Canlı veri yükleniyor...</span></div>
+  </div>
+  <div class="players-grid reveal" id="playersGrid">
+    <div class="empty-players">⏳ Oyuncu listesi yükleniyor...</div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section id="guncellemeler">
+  <div class="reveal">
+    <div class="sec-tag">Günlük Hayat</div>
+    <h2 class="sec-title">Sunucu Güncellemeleri</h2>
+    <p class="sec-sub">Yeni dünyalar, ayarlar ve küçük iyileştirmeler burada.</p>
+  </div>
+  <div class="updates-wrap">
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">25 KASIM 2026</div>
+        <h3>Bot koruması aktif</h3>
+        <p>Owner yetkisindeki <code>/koruma</code> komutuyla durum, mod ve güven listesi yönetilebiliyor.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">25 KASIM 2026</div>
+        <h3>ClearLag tüm dünyalarda</h3>
+        <p>Nether ve end de artık otomatik temizlik kapsamında. Lobi dünyaları da dahil.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">24 KASIM 2026</div>
+        <h3>Owner akışı otomatikleşti</h3>
+        <p>Owner alan oyuncu otomatik OP oluyor; alınınca deop, survival ve eski grubuna dönüş yapılıyor.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">22 KASIM 2026</div>
+        <h3>Yeni dünya: Smpim</h3>
+        <p>Overworld, nether ve end yeniden kuruldu. Spawn, lobi ve güvenli End köşesi hazır.</p>
+      </div>
+    </div>
+    <aside class="side-card reveal">
+      <div class="version-chip" id="sideVersion">v1.21+ • AKTİF</div>
+      <h3>Sunucu Bilgileri</h3>
+      <div class="row"><span>Durum</span><b id="sideStatus">Kontrol ediliyor...</b></div>
+      <div class="row"><span>Oyuncu</span><b id="sidePlayers">—</b></div>
+      <div class="row"><span>Mod</span><b>Survival</b></div>
+      <div class="row"><span>Dünyalar</span><b>Overworld, Nether, End, Lobi</b></div>
+      <div class="row"><span>Bağlantı</span><b>playit.gg tüneli</b></div>
+      <div class="row"><span>Port</span><b id="sidePort">25565 (varsayılan)</b></div>
+    </aside>
+  </div>
+</section>
+
+<!-- GUIDES + FAQ -->
+<section id="rehber">
+  <div class="reveal">
+    <div class="sec-tag">Yardım</div>
+    <h2 class="sec-title">Destek &amp; Rehberler</h2>
+    <p class="sec-sub">Sorun mu var? Önce rehberlere ve SSS'ye bak, olmadı oyun içinden yetkiliye yaz.</p>
+  </div>
+
+  <div class="guide-grid">
+    <div class="guide reveal">
+      <h3>🚀 Sunucuya Nasıl Girilir?</h3>
+      <ol>
+        <li>Aşağıdaki IP'yi kopyala.</li>
+        <li>Minecraft → Multiplayer → Add Server.</li>
+        <li>Adresi yapıştır, sunucuya katıl.</li>
+      </ol>
+      <button class="copy-btn" style="margin-top:14px" onclick="copyIP(this)">📋 IP'yi Kopyala</button>
+    </div>
+    <div class="guide reveal">
+      <h3>🏅 Rütbe Sistemi</h3>
+      <ol>
+        <li>Rütbeler LuckPerms ile yönetilir.</li>
+        <li>Owner ataması oyuncu UUID'sine bağlıdır.</li>
+        <li>Owner alınınca OP gelir, alınınca geri alınır.</li>
+      </ol>
+    </div>
+    <div class="guide reveal">
+      <h3>🔨 Ban ve Affetme</h3>
+      <ol>
+        <li>Ciddi ihlallerde IP + UUID ban uygulanır.</li>
+        <li>Oyun içi yetkili kararıyla affedilir.</li>
+        <li>Yetkili <code>/affetim</code> komutunu kullanır.</li>
+      </ol>
+    </div>
+    <div class="guide reveal">
+      <h3>🤖 Bot Koruması</h3>
+      <ol>
+        <li>Filtre açık ve normal modda çalışır.</li>
+        <li><code>/koruma</code> sadece owner'a açıktır.</li>
+        <li>Gerekiyorsa owner <code>/koruma siki</code> yapar.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3 style="margin-bottom:18px;font-size:1.2rem">Sık Sorulanlar</h3>
+    <div class="faq-item">
+      <button class="faq-q">Sunucu IP'si nedir? <span class="chev">⌄</span></button>
+      <div class="faq-a"><p><code>fried-latch.tun.ply.gg</code> adresini Minecraft'ın Multiplayer sekmesine ekle. Port varsayılan olarak 25565.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Giriş yapamıyorum, ne kontrol etmeliyim? <span class="chev">⌄</span></button>
+      <div class="faq-a"><p>Önce adresi birebir kopyaladığından emin ol. Sunucu playit tüneli üzerinde yayında; bağlantı kurulmuyorsa biraz bekleyip tekrar dene.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Rütbeler nasıl çalışır? <span class="chev">⌄</span></button>
+      <div class="faq-a"><p>Rütbeler LuckPerms üzerinden yönetilir. Owner ataması oyuncu UUID'sine bağlıdır; kişiye özel bir istisna yoktur.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Ban affı için kime yazmalıyım? <span class="chev">⌄</span></button>
+      <div class="faq-a"><p>Şimdilik oyun içinden yetkiliye ulaş.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="ekip">
+  <div class="reveal">
+    <div class="sec-tag">Biz</div>
+    <h2 class="sec-title">HuzurSmp Hakkında</h2>
+    <p class="sec-sub">Sade bir fikir: kimseyi sıkmayan, adil ve uzun soluklu bir survival sunucusu. DonutSMP altyapısı üzerinde kurulmuş, Türkçe konuşan oyuncular için hazırlanmış bir survival dünyası.</p>
+  </div>
+  <div class="team-grid">
+    <div class="member reveal">
+      <div class="avatar">⚔️</div>
+      <h3>Jrpython</h3>
+      <div class="role">SMP &amp; Site Kurucusu</div>
+      <p>Sunucunun kurucusu ve teknik beyni. Sistemleri ayakta tutan kişi.</p>
+    </div>
+    <div class="member reveal">
+      <div class="avatar">🛡️</div>
+      <h3>Yönetim</h3>
+      <div class="role">Sunucu &amp; Topluluk</div>
+      <p>Adaletin ve düzenin bekçileri. Sorunları oyun içinden çözüyorlar.</p>
+    </div>
+    <div class="member reveal">
+      <div class="avatar">👥</div>
+      <h3>Oyuncular</h3>
+      <div class="role">Topluluğun Kalbi</div>
+      <p>HuzurSmp'yi huzur yapan asıl şey: sizsiniz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="hesap">
+  <div class="reveal" style="text-align:center">
+    <div class="sec-tag">Hesabım</div>
+    <h2 class="sec-title">HuzurSmp Hesabı</h2>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Profilini oluştur, biyografini düzenle, toplulukta yerini al.</p>
+  </div>
+
+  <div class="account-wrap reveal">
+    <!-- Auth forms -->
+    <div class="auth-card" id="authCard">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Giriş Yap</button>
+        <button class="auth-tab" id="tabRegister">Kayıt Ol</button>
+      </div>
+      <div class="auth-msg" id="authMsg"></div>
+
+      <!-- Login -->
+      <form id="loginForm">
+        <div class="field">
+          <label>Oyuncu Adı</label>
+          <input type="text" id="loginUser" placeholder="örn. Steve" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label>Şifre</label>
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center">Giriş Yap</button>
+      </form>
+
+      <!-- Register -->
+      <form id="registerForm" style="display:none">
+        <div class="field">
+          <label>Oyuncu Adı</label>
+          <input type="text" id="regUser" placeholder="örn. Steve" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label>E-posta</label>
+          <input type="email" id="regEmail" placeholder="ornek@mail.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label>Şifre</label>
+          <input type="password" id="regPass" placeholder="En az 4 karakter" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label>Şifre Tekrar</label>
+          <input type="password" id="regPass2" placeholder="Şifreyi tekrar gir" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center">Kayıt Ol</button>
+      </form>
+
+      <p class="auth-note">Bu giriş yalnızca bu tarayıcıda site görünümü içindir; Minecraft hesabını doğrulamaz.</p>
+    </div>
+
+    <!-- Profile -->
+    <div class="auth-card" id="profileCard" style="display:none">
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar">⚔️</div>
+        <div>
+          <h3 id="profileName">Oyuncu</h3>
+          <div class="pmeta" id="profileMeta">—</div>
+        </div>
+      </div>
+      <div class="profile-stats">
+        <div class="pstat"><span>Kayıt</span><b id="profileDate">—</b></div>
+        <div class="pstat"><span>Sunucu</span><b id="profileServer">Kontrol ediliyor...</b></div>
+      </div>
+      <div class="field">
+        <label>Avatar Seç</label>
+        <div class="emoji-row" id="emojiRow">
+          <button type="button" class="emoji-btn" data-emoji="⚔️">⚔️</button>
+          <button type="button" class="emoji-btn" data-emoji="🛡️">🛡️</button>
+          <button type="button" class="emoji-btn" data-emoji="🐺">🐺</button>
+          <button type="button" class="emoji-btn" data-emoji="🌿">🌿</button>
+          <button type="button" class="emoji-btn" data-emoji="⛏️">⛏️</button>
+          <button type="button" class="emoji-btn" data-emoji="💎">💎</button>
+          <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+          <button type="button" class="emoji-btn" data-emoji="👑">👑</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Kısa Biyografi</label>
+        <textarea id="profileBio" maxlength="200" placeholder="Kendinden bahset..."></textarea>
+      </div>
+      <div class="auth-msg" id="profileMsg"></div>
+      <div class="btn-row">
+        <button class="btn btn-green" id="saveProfileBtn" style="flex:1;justify-content:center">💾 Profili Kaydet</button>
+        <button class="btn btn-danger" id="logoutBtn">Çıkış Yap</button>
+      </div>
+      <p class="auth-note">Bu giriş yalnızca bu tarayıcıda site görünümü içindir; Minecraft hesabını doğrulamaz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="katil" style="padding-top:20px">
+  <div class="cta reveal">
+    <h2>⛏️ Macera seni bekliyor</h2>
+    <p>IP'yi kopyala, oyuna gir, huzur dolu survival'a başla.</p>
+    <div class="hero-btns">
+      <button class="copy-btn btn-lg" onclick="copyIP(this)">📋 fried-latch.tun.ply.gg — Kopyala</button>
+      <a href="https://discord.gg/huzursmp" target="_blank" rel="noopener" class="btn btn-discord btn-lg">💬 Discord'a Katıl</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#top"><div class="logo-cube"></div><span>Huzur<em>Smp</em></span></a>
+  <p>© 2026 HuzurSmp — Sakin, adil ve sorunsuz bir Minecraft deneyimi.</p>
+  <p style="margin-top:8px">Bu site bağımsız bir topluluk sitesidir; Mojang veya Microsoft ile bağlantılı değildir.</p>
+</footer>
+
+<div class="toast" id="toast">✅ IP kopyalandı!</div>
+
+<script>
+  const SERVER_IP = "fried-latch.tun.ply.gg";
+  const API_URL = "https://api.mcsrvstat.us/3/" + SERVER_IP;
+  const DISCORD_URL = "https://discord.gg/huzursmp"; // <-- Discord davet linkini buraya yaz
+
+  /* ============ CANLI SUNUCU DURUMU ============ */
+  let serverOnline = false;
+
+  async function fetchServerStatus(){
+    try{
+      const res = await fetch(API_URL);
+      if(!res.ok) throw new Error("API hatası");
+      const data = await res.json();
+      updateStatusUI(data);
+    }catch(e){
+      // API'ye ulaşılamazsa sessizce eski veriyi koru
+      console.warn("Sunucu durumu alınamadı:", e);
+    }
+  }
+
+  function updateStatusUI(data){
+    serverOnline = !!data.online;
+    const players = data.players || {};
+    const onlineCount = players.online ?? 0;
+    const maxCount = players.max ?? 0;
+    const version = data.version || "—";
+    const playerList = players.list || [];
+
+    // Badge
+    const badge = document.getElementById('statusBadge');
+    if(serverOnline){
+      badge.classList.remove('offline');
+      document.getElementById('statusDot').classList.remove('red');
+      document.getElementById('statusDot2').classList.remove('red');
+      document.getElementById('statusText').textContent = "Sunucu Şu An Açık";
+      document.getElementById('statusText2').textContent = "Açık";
+      document.getElementById('sideStatus').textContent = "● Açık";
+    }else{
+      badge.classList.add('offline');
+      document.getElementById('statusDot').classList.add('red');
+      document.getElementById('statusDot2').classList.add('red');
+      document.getElementById('statusText').textContent = "Sunucu Şu An Kapalı";
+      document.getElementById('statusText2').textContent = "Kapalı";
+      document.getElementById('sideStatus').textContent = "● Kapalı";
+    }
+
+    // Counts & version
+    document.getElementById('playerCount').textContent = onlineCount + "/" + maxCount;
+    document.getElementById('sidePlayers').textContent = onlineCount + "/" + maxCount;
+    document.getElementById('serverVersion').textContent = version;
+    document.getElementById('sideVersion').textContent = "v" + version + (serverOnline ? " • AKTİF" : " • KAPALI");
+    if(data.port) document.getElementById('sidePort').textContent = data.port + " (SRV)";
+
+    // MOTD
+    const motd = data.motd && data.motd.clean ? data.motd.clean.join(" • ") : "";
+    document.getElementById('motdLine').textContent = motd ? "“" + motd + "”" : "";
+
+    // Profile server status
+    document.getElementById('profileServer').textContent = serverOnline ? "● Açık (" + onlineCount + "/" + maxCount + ")" : "● Kapalı";
+
+    // Player list
+    renderPlayers(playerList, onlineCount, maxCount);
+  }
+
+  function renderPlayers(list, onlineCount, maxCount){
+    const grid = document.getElementById('playersGrid');
+    document.getElementById('liveChipText').textContent =
+      serverOnline ? ("Canlı • " + onlineCount + "/" + maxCount + " oyuncu çevrimiçi") : "Sunucu şu an kapalı";
+
+    if(!serverOnline || !list.length){
+      grid.innerHTML = '<div class="empty-players">🌙 Şu an oyunda kimse yok — ilk sen ol!</div>';
+      return;
+    }
+    grid.innerHTML = list.map(p => {
+      const head = "https://mc-heads.net/avatar/" + encodeURIComponent(p.uuid || p.name) + "/64";
+      return '<div class="player-card">' +
+        '<img src="' + head + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+        '<div><div class="pname">' + escapeHtml(p.name) + '</div>' +
+        '<div class="pstatus"><span class="dot"></span> Çevrimiçi</div></div></div>';
+    }).join('');
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  fetchServerStatus();
+  setInterval(fetchServerStatus, 60000); // her 60 saniyede yenile
+
+  /* ============ IP KOPYALAMA ============ */
+  function copyIP(btn){
+    const done = () => {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 2200);
+      if(btn){
+        const old = btn.innerHTML;
+        btn.innerHTML = "✅ Kopyalandı!";
+        btn.classList.add('copied');
+        setTimeout(()=>{ btn.innerHTML = old; btn.classList.remove('copied'); }, 2000);
+      }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SERVER_IP).then(done).catch(()=>fallbackCopy(done));
+    } else fallbackCopy(done);
+  }
+  function fallbackCopy(done){
+    const ta = document.createElement('textarea');
+    ta.value = SERVER_IP; document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done();
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){ copyIP(this); });
+
+  /* ============ FAQ ============ */
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.addEventListener('click', ()=>{
+      const item = q.parentElement;
+      const ans = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ============ MENÜ ============ */
+  document.getElementById('burger').addEventListener('click', ()=>{
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach(a=>{
+    a.addEventListener('click', ()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  /* ============ SCROLL REVEAL ============ */
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ============ HESAP SİSTEMİ (localStorage) ============ */
+  const LS_USERS = "huzur_users";
+  const LS_SESSION = "huzur_session";
+
+  function getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS)) || []; }catch(e){ return []; } }
+  function saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); }
+  function getSession(){ return localStorage.getItem(LS_SESSION); }
+  function setSession(name){ name ? localStorage.setItem(LS_SESSION, name) : localStorage.removeItem(LS_SESSION); }
+  function findUser(name){ return getUsers().find(u => u.username.toLowerCase() === name.toLowerCase()); }
+  function hashPass(p){ let h = 0; for(let i=0;i<p.length;i++){ h = (h<<5) - h + p.charCodeAt(i); h |= 0; } return "h" + h; }
+
+  function showAuthMsg(text, type){
+    const m = document.getElementById('authMsg');
+    m.textContent = text;
+    m.className = "auth-msg " + type;
+  }
+  function showProfileMsg(text, type){
+    const m = document.getElementById('profileMsg');
+    m.textContent = text;
+    m.className = "auth-msg " + type;
+    setTimeout(()=>{ m.className = "auth-msg"; }, 3000);
+  }
+
+  // Sekme geçişi
+  const tabLogin = document.getElementById('tabLogin');
+  const tabRegister = document.getElementById('tabRegister');
+  function switchTab(login){
+    tabLogin.classList.toggle('active', login);
+    tabRegister.classList.toggle('active', !login);
+    document.getElementById('loginForm').style.display = login ? '' : 'none';
+    document.getElementById('registerForm').style.display = login ? 'none' : '';
+    document.getElementById('authMsg').className = "auth-msg";
+  }
+  tabLogin.addEventListener('click', ()=>switchTab(true));
+  tabRegister.addEventListener('click', ()=>switchTab(false));
+
+  // Kayıt ol
+  document.getElementById('registerForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const username = document.getElementById('regUser').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPass').value;
+    const pass2 = document.getElementById('regPass2').value;
+
+    if(username.length < 3) return showAuthMsg("Oyuncu adı en az 3 karakter olmalı.", "error");
+    if(!/^[a-zA-Z0-9_]{3,16}$/.test(username)) return showAuthMsg("Oyuncu adı 3-16 karakter, harf/rakam/alt çizgi olmalı.", "error");
+    if(!/^\S+@\S+\.\S+$/.test(email)) return showAuthMsg("Geçerli bir e-posta gir.", "error");
+    if(pass.length < 4) return showAuthMsg("Şifre en az 4 karakter olmalı.", "error");
+    if(pass !== pass2) return showAuthMsg("Şifreler eşleşmiyor.", "error");
+    if(findUser(username)) return showAuthMsg("Bu oyuncu adı zaten alınmış.", "error");
+
+    const users = getUsers();
+    users.push({
+      username, email,
+      passHash: hashPass(pass),
+      avatar: "⚔️",
+      bio: "",
+      created: new Date().toISOString()
+    });
+    saveUsers(users);
+    setSession(username);
+    showAuthMsg("Kayıt başarılı! Hoş geldin, " + username + " 🎉", "success");
+    setTimeout(renderAccount, 800);
+  });
+
+  // Giriş yap
+  document.getElementById('loginForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const username = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const user = findUser(username);
+    if(!user) return showAuthMsg("Bu oyuncu adı kayıtlı değil.", "error");
+    if(user.passHash !== hashPass(pass)) return showAuthMsg("Şifre hatalı.", "error");
+    setSession(user.username);
+    showAuthMsg("Tekrar hoş geldin, " + user.username + "! 🎉", "success");
+    setTimeout(renderAccount, 800);
+  });
+
+  // Profil kaydet
+  let selectedEmoji = "⚔️";
+  document.querySelectorAll('.emoji-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      selectedEmoji = btn.dataset.emoji;
+      document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.toggle('selected', b === btn));
+      document.getElementById('profileAvatar').textContent = selectedEmoji;
+    });
+  });
+
+  document.getElementById('saveProfileBtn').addEventListener('click', ()=>{
+    const session = getSession();
+    if(!session) return;
+    const users = getUsers();
+    const u = users.find(x => x.username === session);
+    if(!u) return;
+    u.avatar = selectedEmoji;
+    u.bio = document.getElementById('profileBio').value.trim();
+    saveUsers(users);
+    showProfileMsg("✅ Profil kaydedildi!", "success");
+  });
+
+  // Çıkış
+  document.getElementById('logoutBtn').addEventListener('click', ()=>{
+    setSession(null);
+    renderAccount();
+  });
+
+  // Hesap görünümünü güncelle
+  function renderAccount(){
+    const session = getSession();
+    const user = session ? findUser(session) : null;
+    const navBtn = document.getElementById('navAccountBtn');
+
+    if(user){
+      document.getElementById('authCard').style.display = 'none';
+      document.getElementById('profileCard').style.display = '';
+      document.getElementById('profileName').textContent = user.username;
+      document.getElementById('profileAvatar').textContent = user.avatar || "⚔️";
+      document.getElementById('profileMeta').textContent = user.email || "";
+      document.getElementById('profileBio').value = user.bio || "";
+      selectedEmoji = user.avatar || "⚔️";
+      document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.toggle('selected', b.dataset.emoji === selectedEmoji));
+      const d = new Date(user.created);
+      document.getElementById('profileDate').textContent = d.toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'});
+      navBtn.textContent = user.avatar + " " + user.username;
+    }else{
+      document.getElementById('authCard').style.display = '';
+      document.getElementById('profileCard').style.display = 'none';
+      navBtn.textContent = "👤 Hesap";
+    }
+  }
+  renderAccount();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
